@@ -120,7 +120,7 @@ class Order(models.Model):
         max_length=50,
         verbose_name="статус",
         choices=[
-            ("NE", "Недоставлен"),
+            ("NE", "Необработан"),
             ("PR", "Принят"),
             ("SO", "Собираем"),
             ("KU", "Везем к вам "),

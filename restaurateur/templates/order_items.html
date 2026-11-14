@@ -36,22 +36,24 @@
             <td>{{ data.lastname }}</td>
             <td>{{ data.phonenumber }}</td>
             <td>{{ data.address }}</td>
-            {% if data.addresses_error %}
-                <td>{{ data.addresses_error }}</td>
-            {% else %}
-                <td>{{ data.comments }}</td>
-                <td>
+            <td>{{ data.comments }}</td>
+            <td>
+                {% if data.errors %}
+                    {{ data.errors }}
+                {% elif data.assigned_restaurant %}
+                    Готовит ресторан: {{ data.assigned_restaurant.name }}
+                {% else %}
                     <details>
                         <summary>Может быть приготовлен ресторанами:</summary>
                         {% for rest in data.restaurant %}
-                            {{ rest.restaurant.name }} {{ rest.distance }}
+                            {{ rest.restaurant.name }} - {{ rest.distance }} км<br>
                         {% endfor %}
                     </details>
-                </td>
-                <td>
-                    <a href="{% url 'admin:foodcartapp_order_change' data.id %}?next={{ request.get_full_path|urlencode }}">Ссылка на админку</a>
-                </td>
-            {% endif %}
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'admin:foodcartapp_order_change' data.id %}?next={{ request.get_full_path|urlencode }}">Ссылка на админку</a>
+            </td>
           </tr>
         {% endfor %}
       </tbody>
