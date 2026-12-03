@@ -12,3 +12,4 @@ python-dotenv==1.2.4
 geopy==2.5.0	
 Markdown==3.10.3
 requests==2.34.2
+rollbar>=0.16.0

@@ -15,6 +15,7 @@ from star_burger.settings import yandex_geocoder
 from .build_order import build_order_item
 from .coords_logic import get_coords
 from .geocoder_logic import fetch_coordinates
+from django.http import HttpResponse
 
 
 class Login(forms.Form):
@@ -132,3 +133,10 @@ def view_orders(request):
     ]
 
     return render(request, "order_items.html", context={"order_data": order_data})
+
+
+def test_error(request):
+    """Trigger a test error for Rollbar."""
+    a = None
+    a.hello()  # This will raise AttributeError
+    return HttpResponse("This will not be reached")
