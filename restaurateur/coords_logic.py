@@ -1,5 +1,5 @@
 from places.models import Places
-from star_burger.settings import yandex_geocoder
+from star_burger.settings import YANDEX_GEOCODER
 
 from .geocoder_logic import fetch_coordinates
 

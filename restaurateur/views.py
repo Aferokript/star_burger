@@ -10,7 +10,7 @@ from geopy.distance import distance
 
 from foodcartapp.models import Order, Product, Restaurant, RestaurantMenuItem
 from places.models import Places
-from star_burger.settings import yandex_geocoder
+from star_burger.settings import  YANDEX_GEOCODER
 
 from .build_order import build_order_item
 from .coords_logic import get_coords
